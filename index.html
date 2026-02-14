@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Valentine 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            overflow: hidden;
+
+        }
+
+
+        /* center box */
+        /* center box */
+        /* center box */
+        .container {
+            width: 80%;
+            height: 50vh;
+            /* 50% of screen height */
+            max-width: none;
+            /* Allow it to be wide */
+            min-height: 400px;
+            /* Safety minimum */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 50px;
+            border-radius: 15px;
+            /* Rectangular shape */
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            color: white;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.4) inset,
+                0 0 30px rgba(255, 255, 255, 0.1) inset;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            animation: cardFloat 6s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+            transform: rotate(45deg);
+            pointer-events: none;
+            animation: shimmer 10s linear infinite;
+        }
+
+        @keyframes cardFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+            }
+
+            50% {
+                transform: translateY(-10px);
+                box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translate(-20%, -20%) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(20%, 20%) rotate(360deg);
+            }
+        }
+
+        .container h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .container .couple {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .container button {
+            font-size: 1.2em;
+            padding: 15px 40px;
+            margin: 10px;
+            border-radius: 50px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .container button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+
+        /* heart name */
+
+        .heart {
+
+            font-size: 28px;
+            margin-bottom: 15px;
+            animation: beat 1s infinite;
+
+        }
+
+        @keyframes beat {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+
+        }
+
+
+        /* buttons */
+
+        button {
+
+            padding: 12px 25px;
+            margin: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+
+        }
+
+        .yes {
+
+            background: #ff4d88;
+            color: white;
+
+        }
+
+        .no {
+
+            background: #444;
+            color: white;
+            position: relative;
+            /* Ensure it can be moved purely */
+            z-index: 9999;
+            /* Always on top */
+            transition: all 0.2s ease;
+        }
+
+
+        /* floating hearts */
+
+        .heartFloat {
+
+            position: absolute;
+            animation: float 6s linear infinite;
+
+        }
+
+        @keyframes float {
+
+            0% {
+
+                transform: translateY(100vh);
+                opacity: 1;
+
+            }
+
+            100% {
+
+                transform: translateY(-10vh);
+                opacity: 0;
+
+            }
+
+        }
+
+
+        /* couple image */
+
+        .couple {
+
+            position: absolute;
+            bottom: 0;
+            right: 20px;
+            width: 140px;
+
+        }
+
+
+        /* letter styles */
+
+        .letter-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            width: 80%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            color: #333;
+            text-align: left;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .letter-content h2 {
+            text-align: center;
+            color: #ff4d88;
+            margin-bottom: 20px;
+        }
+
+        .letter-content p {
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            position: sticky;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff4d88;
+            color: white;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            margin: 20px auto 0;
+        }
+
+
+        /* Envelope Styles */
+        .envelope-wrapper {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 900;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: #FFB7C5;
+            /* Pink base */
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid #FFC5D3;
+            /* Lighter pink for top flap (open state) / back */
+            transform-origin: top;
+            transition: transform 0.5s 0.2s, z-index 0.2s;
+            z-index: 3;
+        }
+
+        .envelope::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid #FFADD6;
+            /* Side flap color */
+            border-right: 150px solid #FF9EC3;
+            /* Side flap color */
+            border-bottom: 100px solid #FF8DAF;
+            /* Bottom flap color */
+            border-top: 100px solid transparent;
+            border-radius: 0 0 10px 10px;
+            z-index: 2;
+        }
+
+        .envelope.open::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope .heart-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 50px;
+            color: #D32F2F;
+            /* Deep red for seal */
+            z-index: 10;
+            transition: transform 0.3s;
+            animation: pulse 1.5s infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope .heart-seal span {
+            position: absolute;
+            font-size: 12px;
+            color: white;
+            font-weight: bold;
+            font-family: 'Arial', sans-serif;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+        }
+
+        .envelope:hover .heart-seal {
+            animation: none;
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+
+        .envelope.open .heart-seal {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            clip-path: polygon(0 0, 50% 55%, 100% 0);
+            background: #EF9A9A;
+            /* Darker pink for the top flap */
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Scrollbar styling */
+        .letter-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .letter-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .letter-container::-webkit-scrollbar-thumb {
+            background: #ffb3c6;
+            border-radius: 4px;
+        }
+
+        .letter-container::-webkit-scrollbar-thumb:hover {
+            background: #ff80ab;
+        }
+
+        /* Question Animation: Dim to Light */
+        .question-animate {
+            animation: dimToLight 1.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes dimToLight {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+                filter: brightness(0.5) blur(3px);
+            }
+
+            60% {
+                opacity: 1;
+                filter: brightness(1.2) blur(0);
+                text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 25px rgba(255, 77, 136, 0.6);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: brightness(1);
+                text-shadow: 0 0 5px rgba(255, 77, 136, 0.4);
+            }
+        }
+
+        /* Error Modal */
+        .error-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: auto;
+            min-width: 300px;
+            max-width: 90%;
+            height: auto;
+            background: linear-gradient(135deg, #ffb7c5, #ffe4e1);
+            color: #d32f2f;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 2000;
+            animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: auto;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+
+            /* Flex center content */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .error-modal h3 {
+            margin: 0 0 20px 0;
+            font-size: 1.8em;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .error-modal button.yes {
+            font-size: 1.2em;
+            padding: 10px 30px;
+            background: #ff4081;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 0;
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Heart Frame for Final Photo */
+        .heart-mask {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            mask: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat center / contain;
+            -webkit-mask: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat center / contain;
+            animation: beat 2s infinite;
+        }
+
+        .heart-mask img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+    <!-- floating hearts -->
+
+    <!-- floating hearts generated by JS -->
+
+
+
+    <!-- couple image -->
+
+    <img class="couple" src="https://cdn-icons-png.flaticon.com/512/833/833472.png">
+
+    <!-- Error Modal -->
+    <div id="errorModal" class="error-modal">
+        <h3>⚠️ Click YES! ⚠️</h3>
+        <button class="yes" onclick="closeErrorAndNext()">YES ❤️</button>
+    </div>
+
+
+
+    <div class="container" id="mainContainer">
+
+
+
+        <h1 id="title" style="display:none"></h1>
+
+        <div id="buttons" style="display:none"></div>
+
+
+
+        <h2 id="question"></h2>
+
+        <div id="answers"></div>
+
+
+    </div>
+
+    <!-- Love Letter Container -->
+    <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()">
+        <div class="envelope" id="envelope">
+            <div class="flap"></div>
+            <div class="heart-seal">❤️<span>Open</span></div>
+        </div>
+    </div>
+
+    <!-- Love Letter Container -->
+    <div class="letter-container" id="letterContainer">
+        <div class="letter-content">
+            <h2>My Love ❤️</h2>
+            <p>I just wanted to write this letter to tell you something that I feel deep in my heart every single day.
+            </p>
+            <p>You are my biggest strength.</p>
+            <p>Whenever I have exams, you know how I become. I get stressed, I cry, I say “I can’t do this… I can’t face
+                this exam…” My mind becomes full of fear. But then, you come into my life in those moments. Even when
+                you say just two words to me, my heart feels calm. I feel free. I feel like everything is possible
+                again.</p>
+            <p>You help me so much with my academics. You guide me, you teach me, you mentor me, and you never let me
+                give up. But you didn’t stop there. You help me not only in my studies, but in my whole life.</p>
+            <p>Whenever I have a problem, you are always there, by my side. You protect me. You guide me. You show me
+                the right path.</p>
+            <p>Even when you are tired, you still give me your time. That means everything to me. It shows how much you
+                care about me.</p>
+            <p>Because of you, I am becoming stronger. Because of you, I believe in myself.</p>
+            <p>I want you to know this truth…</p>
+            <p>I am the luckiest girl in the world, because you are the best boyfriend in this entire universe.</p>
+            <p>You are not just my boyfriend.<br>
+                You are my safe place.<br>
+                You are my peace.<br>
+                You are my home.</p>
+            <p>And also… you are the CSS to my HTML. Without you, my life has no style, no beauty, no color. You make
+                everything in my life meaningful and beautiful.</p>
+            <p>Thank you for loving me.<br>
+                Thank you for staying with me.<br>
+                Thank you for being my person.</p>
+            <p>I love you more than words can ever explain.</p>
+            <p>Forever yours,<br>
+                Sudu ❤️</p>
+
+            <button class="close-btn" onclick="closeLetter()">Close ❤️</button>
+        </div>
+    </div>
+
+
+
+
+    <script>
+        // Background Floating Elements
+        function createFloatingElement() {
+            const el = document.createElement('div');
+            el.classList.add('heartFloat');
+
+            // Randomly select from hearts and sparkle
+            const icons = ['❤️', '🩷', '✨', '💖', '💕', '💗', '💓', '✨'];
+            el.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = Math.random() * 3 + 4 + 's'; // 4-7s
+            el.style.opacity = Math.random() * 0.5 + 0.5; // Brighter
+            el.style.fontSize = Math.random() * 20 + 20 + 'px'; // 20-40px
+
+            // 3D Effect
+            el.style.textShadow = '0 5px 15px rgba(0,0,0,0.3)';
+            el.style.transformStyle = 'preserve-3d';
+
+            document.body.appendChild(el);
+
+            setTimeout(() => {
+                el.remove();
+            }, 7000);
+        }
+
+        setInterval(createFloatingElement, 300); // Create element every 300ms
+
+        let questions = [
+
+            "Do you love me? ❤️",
+
+            "Am I cute? 🥺",
+
+            "Will you stay forever? 💍",
+
+            "Are you my Valentine forever? 🌹"
+
+        ];
+
+
+
+        let index = 0
+
+
+
+        function noClick() {
+
+            alert("Click YES suddo 😌❤️")
+
+        }
+
+
+
+        function start() {
+
+            document.getElementById("title").innerHTML = ""
+            document.getElementById("buttons").style.display = "none" // Hide initial buttons
+
+            showQuestion()
+
+        }
+
+
+
+        function showQuestion() {
+
+            const qElement = document.getElementById("question");
+            qElement.innerHTML = questions[index];
+
+            // Trigger animation
+            qElement.classList.remove("question-animate");
+            void qElement.offsetWidth; // Trigger reflow
+            qElement.classList.add("question-animate");
+
+            document.getElementById("answers").innerHTML = `
+
+<button class="yes" onclick="yes()">Yes 😍</button>
+
+<button class="no" onmouseover="no()" ontouchstart="no()">No 😒</button>
+
+`
+
+        }
+
+
+
+        function yes() {
+            // Hide error modal if open
+            document.getElementById('errorModal').style.display = 'none';
+
+            index++
+
+            if (index < questions.length) {
+
+                showQuestion()
+
+            }
+
+            else {
+
+                // Hide original container and show envelope
+                document.getElementById("mainContainer").style.display = "none";
+                document.getElementById("envelopeWrapper").style.display = "block";
+
+            }
+
+        }
+
+        function openEnvelope() {
+            const envelope = document.getElementById("envelope");
+            envelope.classList.add("open");
+
+            // Wait for animation to finish then show letter
+            setTimeout(() => {
+                document.getElementById("envelopeWrapper").style.display = "none";
+                document.getElementById("letterContainer").style.display = "block";
+
+                // Reset envelope for next time
+                envelope.classList.remove("open");
+            }, 800);
+        }
+
+        function closeLetter() {
+            document.getElementById("letterContainer").style.display = "none";
+            document.getElementById("mainContainer").style.display = "flex"; // Changed to flex to ensure centering
+
+            // Reset to final state message
+            document.getElementById("question").innerHTML = "Yayyyy ❤️ Love You Suddo 😘";
+            // Add couple photo in heart frame
+            document.getElementById("answers").innerHTML = `
+                <div class="heart-mask">
+                    <img src="couple.jpg" alt="Us ❤️">
+                </div>
+            `;
+        }
+
+
+
+        function no() {
+            // Move the No button randomly
+            const noBtn = document.querySelector('#answers .no');
+
+            // Generate random coordinates within viewable area
+            // Subtract button size to keep it onscreen
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+            const x = Math.max(10, Math.random() * maxX);
+            const y = Math.max(10, Math.random() * maxY);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+
+            // Show Error Modal centrally
+            const modal = document.getElementById('errorModal');
+            modal.style.display = 'flex'; // Use flex to center content
+        }
+
+        function closeErrorAndNext() {
+            document.getElementById('errorModal').style.display = 'none';
+            yes(); // Proceed to next question
+        }
+
+        // Start immediately
+        start();
+
+    </script>
+
+
+
+</body>
+
+</html>
